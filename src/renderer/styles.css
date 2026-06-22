@@ -1,0 +1,448 @@
+/* ═══════════════════════════════════════════════════════════════
+   Ghost Copilot — Dark Glassmorphism Theme
+   Transparent overlay with neon accents, blur, and animations.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS Custom Properties ──────────────────────────────────── */
+:root {
+  --bg-overlay:     rgba(10, 10, 18, 0.82);
+  --bg-card:        rgba(18, 18, 30, 0.72);
+  --bg-input:       rgba(28, 28, 48, 0.65);
+  --bg-hover:       rgba(40, 40, 65, 0.6);
+  --border-subtle:  rgba(80, 80, 140, 0.25);
+  --border-glow:    rgba(0, 229, 255, 0.3);
+
+  --text-primary:   #e8e8f0;
+  --text-secondary: #8888aa;
+  --text-muted:     #555570;
+
+  --accent-cyan:    #00e5ff;
+  --accent-purple:  #b388ff;
+  --accent-red:     #ff4466;
+  --accent-green:   #00e676;
+  --accent-orange:  #ffab40;
+
+  --gradient-accent: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+
+  --font-main:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Consolas', monospace;
+
+  --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.08),
+                 0 0 60px rgba(179, 136, 255, 0.04);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 13px;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ─── Main Overlay Card ──────────────────────────────────────── */
+#ghost-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  overflow: hidden;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Title Bar ──────────────────────────────────────────────── */
+#titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(15, 15, 28, 0.6);
+  border-bottom: 1px solid var(--border-subtle);
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+}
+
+#drag-handle {
+  cursor: grab;
+  padding: 2px 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: -2px;
+  -webkit-app-region: drag;
+}
+
+#drag-handle:active { cursor: grabbing; }
+
+#status-badges {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+
+/* ─── Badges ─────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.badge-ghost {
+  background: rgba(0, 229, 255, 0.12);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.badge-rec {
+  background: rgba(255, 68, 102, 0.15);
+  color: var(--accent-red);
+  border: 1px solid rgba(255, 68, 102, 0.25);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.badge-ai {
+  background: rgba(179, 136, 255, 0.12);
+  color: var(--accent-purple);
+  border: 1px solid rgba(179, 136, 255, 0.2);
+  animation: shimmer 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+/* ─── Icon Buttons ───────────────────────────────────────────── */
+.icon-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+}
+
+/* ─── Settings Panel ─────────────────────────────────────────── */
+#settings-panel {
+  padding: 12px;
+  background: rgba(12, 12, 24, 0.9);
+  border-bottom: 1px solid var(--border-subtle);
+  animation: slideDown 0.2s ease-out;
+  flex-shrink: 0;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.settings-group {
+  margin-bottom: 10px;
+}
+
+.settings-group label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+#settings-panel input,
+#settings-panel select {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+#settings-panel input:focus,
+#settings-panel select:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.1);
+}
+
+#settings-panel select {
+  font-family: var(--font-main);
+  cursor: pointer;
+}
+
+#settings-panel select option {
+  background: #1a1a2e;
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 7px 14px;
+  background: var(--gradient-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #0a0a12;
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover  { opacity: 0.9; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ─── Response Area ──────────────────────────────────────────── */
+#response-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 12px;
+  min-height: 0; /* Flex overflow fix */
+}
+
+/* Custom scrollbar */
+#response-area::-webkit-scrollbar {
+  width: 4px;
+}
+#response-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+#response-area::-webkit-scrollbar-thumb {
+  background: rgba(80, 80, 140, 0.3);
+  border-radius: 4px;
+}
+#response-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(80, 80, 140, 0.5);
+}
+
+/* Response content styling */
+#response-content {
+  font-size: 12.5px;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+
+#response-content.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.welcome-msg {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.welcome-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+
+.welcome-msg p {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.welcome-msg .hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Markdown-like rendered response styles */
+#response-content strong {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+#response-content .response-text {
+  animation: fadeInText 0.3s ease-out;
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Error state */
+.error-msg {
+  color: var(--accent-red);
+  font-size: 11px;
+  padding: 8px 10px;
+  background: rgba(255, 68, 102, 0.08);
+  border: 1px solid rgba(255, 68, 102, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Input Area ─────────────────────────────────────────────── */
+#input-area {
+  padding: 8px 10px 6px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(12, 12, 24, 0.4);
+  flex-shrink: 0;
+}
+
+.input-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+#question-input {
+  flex: 1;
+  padding: 7px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#question-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.08);
+}
+
+#question-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.send-btn {
+  font-size: 16px;
+  color: var(--accent-cyan);
+  padding: 5px 8px;
+}
+
+.send-btn:hover {
+  color: var(--text-primary);
+  background: rgba(0, 229, 255, 0.12);
+  border-color: rgba(0, 229, 255, 0.25);
+}
+
+.mic-btn {
+  font-size: 15px;
+  position: relative;
+}
+
+.mic-btn.recording {
+  color: var(--accent-red);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.mic-btn.recording::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 68, 102, 0.35);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ─── Hotkey Hints ───────────────────────────────────────────── */
+#hotkey-hints {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 0 2px;
+  font-size: 9px;
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  background: rgba(40, 40, 65, 0.5);
+  border: 1px solid rgba(60, 60, 90, 0.3);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+/* ─── Stream Cursor ──────────────────────────────────────────── */
+.stream-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background: var(--accent-cyan);
+  margin-left: 2px;
+  border-radius: 1px;
+  animation: blink 0.7s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-height: 300px) {
+  #hotkey-hints { display: none; }
+  .welcome-icon { font-size: 20px; }
+}

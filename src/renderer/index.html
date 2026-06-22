@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghost Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ghost-overlay">
+
+    <!-- ── Drag Handle + Status Bar ─────────────────────────── -->
+    <div id="titlebar">
+      <div id="drag-handle">
+        <span class="drag-dots">⋮⋮</span>
+      </div>
+      <div id="status-badges">
+        <span id="ghost-badge" class="badge badge-ghost" title="Invisible to screen capture">
+          👻 GHOST
+        </span>
+        <span id="rec-badge" class="badge badge-rec hidden" title="Recording system audio">
+          🔴 REC
+        </span>
+        <span id="ai-badge" class="badge badge-ai hidden" title="AI is thinking...">
+          ⚡ AI
+        </span>
+      </div>
+    </div>
+
+    <!-- ── AI Response Area ─────────────────────────────────── -->
+    <div id="response-area">
+      <div id="response-content" class="empty-state">
+        <div class="welcome-msg">
+          <span class="welcome-icon">👻</span>
+          <p>Ready to assist</p>
+          <p class="hint">Type a question below or press <kbd>Ctrl+Shift+R</kbd> to record audio</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Input Area ───────────────────────────────────────── -->
+    <div id="input-area">
+      <div class="input-row">
+        <input
+          type="text"
+          id="question-input"
+          placeholder="Type a question... (Enter to send)"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button id="btn-send" class="icon-btn send-btn" title="Send question">
+          ➤
+        </button>
+        <button id="btn-mic" class="icon-btn mic-btn" title="Toggle recording (Ctrl+Shift+R)">
+          🎤
+        </button>
+      </div>
+      <div id="hotkey-hints">
+        <span><kbd>Ctrl+Shift+G</kbd> Hide</span>
+        <span><kbd>Ctrl+Shift+R</kbd> Record</span>
+        <span><kbd>Ctrl+Shift+X</kbd> Clear</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+  <!-- Load services -->
+  <script src="../services/audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
